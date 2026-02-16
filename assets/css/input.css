@@ -1,0 +1,131 @@
+/* Tailwind CSS v4 */
+@import "tailwindcss";
+
+/* Custom Theme Configuration (CSS-based in v4) */
+@theme {
+    --color-primary: #007d3d;
+    --color-secondary: #f39c12;
+    --color-dark: #1a1a1a;
+
+    --font-family-sans: "Be Vietnam Pro", sans-serif;
+    --font-family-display: "Be Vietnam Pro", sans-serif;
+}
+
+/* Custom Base Styles */
+@layer base {
+    :root {
+        --font-body: "Be Vietnam Pro", sans-serif;
+        --font-heading: "Be Vietnam Pro", sans-serif;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: var(--font-body);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+}
+
+/* Custom Animations (Pure CSS - No Framer Motion) */
+@layer utilities {
+
+    /* Fade In Animation */
+    .animate-in-fade {
+        animation: fade-in 0.6s ease-out forwards;
+    }
+
+    .animate-in-slide {
+        animation: slide-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .animate-in-scale {
+        animation: scale-in 0.5s ease-out forwards;
+    }
+
+    /* Scroll Reveal - triggered by JS Intersection Observer */
+    .scroll-reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .scroll-reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Keyframes */
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slide-in {
+    from {
+        opacity: 0;
+        transform: translateY(2rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scale-in {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Component Layer */
+@layer components {
+    .container {
+        max-width: 80rem;
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .btn-primary {
+        background-color: var(--color-primary);
+        color: white;
+        font-weight: 700;
+        padding: 0.75rem 1.5rem;
+        border-radius: 9999px;
+        transition: all 0.3s;
+    }
+
+    .btn-primary:hover {
+        filter: brightness(1.1);
+    }
+
+    .btn-secondary {
+        background-color: var(--color-secondary);
+        color: white;
+        font-weight: 700;
+        padding: 0.75rem 1.5rem;
+        border-radius: 9999px;
+        transition: all 0.3s;
+    }
+
+    .btn-secondary:hover {
+        filter: brightness(1.1);
+    }
+}

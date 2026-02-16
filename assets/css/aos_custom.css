@@ -1,0 +1,54 @@
+/* Custom AOS Styles */
+
+/* Base State */
+[data-animation] {
+    opacity: 0;
+    transition-property: opacity, transform;
+    transition-duration: 0.8s;
+    /* Default duration */
+    transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: opacity, transform;
+}
+
+/* Triggered State */
+[data-animation].animated {
+    opacity: 1;
+    transform: none;
+}
+
+/* --- Animation Types --- */
+
+/* Fade Up */
+[data-animation="fade-up"] {
+    transform: translateY(40px);
+}
+
+/* Fade Down */
+[data-animation="fade-down"] {
+    transform: translateY(-40px);
+}
+
+/* Fade Left */
+[data-animation="fade-left"] {
+    transform: translateX(40px);
+}
+
+/* Fade Right */
+[data-animation="fade-right"] {
+    transform: translateX(-40px);
+}
+
+/* Zoom In */
+[data-animation="zoom-in"] {
+    transform: scale(0.9);
+}
+
+/* Zoom Out */
+[data-animation="zoom-out"] {
+    transform: scale(1.1);
+}
+
+/* Simple Fade */
+[data-animation="fade-in"] {
+    /* Transform remains none/default, just opacity changes */
+}

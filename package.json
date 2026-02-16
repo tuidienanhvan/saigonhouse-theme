@@ -1,0 +1,13 @@
+{
+    "name": "saigonhouse-theme",
+    "version": "1.0.0",
+    "description": "SaigonHouse WordPress Theme",
+    "scripts": {
+        "build:css": "npx @tailwindcss/cli -i ./assets/css/input.css -o ./assets/css/tailwind.css --minify",
+        "watch:css": "npx @tailwindcss/cli -i ./assets/css/input.css -o ./assets/css/tailwind.css --watch"
+    },
+    "devDependencies": {
+        "@tailwindcss/cli": "^4.1.18",
+        "tailwindcss": "^4.0.0"
+    }
+}

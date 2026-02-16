@@ -1,0 +1,472 @@
+/*
+Theme Name: Saigon House Theme
+Theme URI: https://saigonhouse.vn
+Author: Saigon House Team
+Author URI: https://saigonhouse.vn
+Description: Custom WordPress theme for Saigon House, built with Bootstrap 5.
+Version: 2.1
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: saigonhouse
+*/
+
+:root {
+    --sh-green: #007d3d;
+    --sh-green-dark: #004d26;
+    --sh-green-light: #00a84d;
+    --sh-orange: #f39c12;
+    --sh-orange-dark: #d68910;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    color: #1a1a1a;
+}
+
+/* Firefox Scrollbar Support */
+html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--sh-green) #f0f0f0;
+}
+
+/* Custom Scrollbar - Forced Override */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+::-webkit-scrollbar {
+    width: 12px !important;
+    height: 12px !important;
+}
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track,
+::-webkit-scrollbar-track {
+    background: #f0f0f0 !important;
+    border-radius: 0 !important;
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-thumb {
+    background: var(--sh-green) !important;
+    border-radius: 6px !important;
+    border: 2px solid #f0f0f0 !important;
+    /* Creates padding effect */
+}
+
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:hover {
+    background: var(--sh-green-dark) !important;
+}
+
+/* Custom Colors mapping to Bootstrap-like utilities if needed, or just overrides */
+.text-primary {
+    color: var(--sh-green) !important;
+}
+
+.bg-primary {
+    background-color: var(--sh-green) !important;
+}
+
+.btn-primary {
+    background-color: var(--sh-green);
+    border-color: var(--sh-green);
+}
+
+.btn-primary:hover {
+    background-color: var(--sh-green-dark);
+    border-color: var(--sh-green-dark);
+}
+
+.text-secondary {
+    color: var(--sh-orange) !important;
+}
+
+.bg-secondary {
+    background-color: var(--sh-orange) !important;
+}
+
+.btn-secondary {
+    background-color: var(--sh-orange);
+    border-color: var(--sh-orange);
+    color: #000;
+}
+
+.btn-secondary:hover {
+    background-color: var(--sh-orange-dark);
+    border-color: var(--sh-orange-dark);
+    color: #000;
+}
+
+/* Gradients */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, var(--sh-green) 0%, #006633 50%, var(--sh-green-dark) 100%);
+}
+
+/* Header & Nav */
+.top-bar {
+    border-bottom: 1px solid #e5e7eb;
+    background-color: #fff;
+}
+
+.main-nav {
+    background: linear-gradient(to right, var(--sh-green), #006633, var(--sh-green-dark));
+}
+
+.nav-link {
+    color: white !important;
+    font-weight: 600;
+    font-size: 0.875rem;
+    /* 14px */
+    padding: 0.75rem 1rem !important;
+    text-transform: uppercase;
+}
+
+.nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    padding-top: 7rem;
+    /* approx 112px */
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background-color: #111827;
+    /* gray-900 */
+    overflow: hidden;
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    z-index: 0;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.6), transparent);
+    z-index: 10;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 20;
+}
+
+/* Utilities */
+.object-contain {
+    object-fit: contain;
+}
+
+.object-cover {
+    object-fit: cover;
+}
+
+.fs-7 {
+    font-size: 0.875rem;
+}
+
+.fw-black {
+    font-weight: 900;
+}
+
+.tracking-widest {
+    letter-spacing: 0.1em;
+}
+
+.rounded-3xl {
+    border-radius: 1.5rem;
+}
+
+.rounded-2xl {
+    border-radius: 1rem;
+}
+
+.shadow-lg-custom {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Floating Widgets */
+.sticky-widgets {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 1050;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.widget-btn {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+}
+
+
+.widget-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Hide default search clear button */
+input[type="search"] {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+::-webkit-scrollbar {
+    width: 12px !important;
+    height: 12px !important;
+}
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track,
+::-webkit-scrollbar-track {
+    background: #f0f0f0 !important;
+    border-radius: 0 !important;
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-thumb {
+    background: var(--sh-green) !important;
+    border-radius: 6px !important;
+    border: 2px solid #f0f0f0 !important;
+    /* Creates padding effect */
+}
+
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:hover {
+    background: var(--sh-green-dark) !important;
+}
+
+/* Custom Colors mapping to Bootstrap-like utilities if needed, or just overrides */
+.text-primary {
+    color: var(--sh-green) !important;
+}
+
+.bg-primary {
+    background-color: var(--sh-green) !important;
+}
+
+.btn-primary {
+    background-color: var(--sh-green);
+    border-color: var(--sh-green);
+}
+
+.btn-primary:hover {
+    background-color: var(--sh-green-dark);
+    border-color: var(--sh-green-dark);
+}
+
+.text-secondary {
+    color: var(--sh-orange) !important;
+}
+
+.bg-secondary {
+    background-color: var(--sh-orange) !important;
+}
+
+.btn-secondary {
+    background-color: var(--sh-orange);
+    border-color: var(--sh-orange);
+    color: #000;
+}
+
+.btn-secondary:hover {
+    background-color: var(--sh-orange-dark);
+    border-color: var(--sh-orange-dark);
+    color: #000;
+}
+
+/* Gradients */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, var(--sh-green) 0%, #006633 50%, var(--sh-green-dark) 100%);
+}
+
+/* Header & Nav */
+.top-bar {
+    border-bottom: 1px solid #e5e7eb;
+    background-color: #fff;
+}
+
+.main-nav {
+    background: linear-gradient(to right, var(--sh-green), #006633, var(--sh-green-dark));
+}
+
+.nav-link {
+    color: white !important;
+    font-weight: 600;
+    font-size: 0.875rem;
+    /* 14px */
+    padding: 0.75rem 1rem !important;
+    text-transform: uppercase;
+}
+
+.nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    padding-top: 7rem;
+    /* approx 112px */
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background-color: #111827;
+    /* gray-900 */
+    overflow: hidden;
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    z-index: 0;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.6), transparent);
+    z-index: 10;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 20;
+}
+
+/* Utilities */
+.object-contain {
+    object-fit: contain;
+}
+
+.object-cover {
+    object-fit: cover;
+}
+
+.fs-7 {
+    font-size: 0.875rem;
+}
+
+.fw-black {
+    font-weight: 900;
+}
+
+.tracking-widest {
+    letter-spacing: 0.1em;
+}
+
+.rounded-3xl {
+    border-radius: 1.5rem;
+}
+
+.rounded-2xl {
+    border-radius: 1rem;
+}
+
+.shadow-lg-custom {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Floating Widgets */
+.sticky-widgets {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 1050;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.widget-btn {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+}
+
+
+.widget-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Hide default search clear button */
+input[type="search"] {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration {
+    display: none !important;
+    -webkit-appearance: none !important;
+}/* ==========================================================================
+   PORTABILITY FIX: Missing Tailwind Classes for Menu
+   Ensures menu works on any hosting without full Tailwind rebuild
+   ========================================================================== */
+/* Spacing & Sizing */
+.gap-0\.5 { gap: 0.125rem; }
+.h-1\.5 { height: 0.375rem; }
+.h-3\.5 { height: 0.875rem; }
+.w-1\.5 { width: 0.375rem; }
+.w-3\.5 { width: 0.875rem; }
+.py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+.rotate-0 { transform: rotate(0deg); }
+/* Custom Arbitrary Colors (JIT) */
+.bg-\[\#0068FF\] { background-color: #0068FF; }
+.bg-\[\#1877F2\] { background-color: #1877F2; }
+.bg-\[\#FF0000\] { background-color: #FF0000; }
+/* Responsive Utilities */
+@media (min-width: 1024px) {
+    .lg\:text-\[13px\] { font-size: 13px; }
+}
+@media (min-width: 1280px) {
+    .xl\:px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+}
+/* Utilities */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+/* Portability: Menu Opacity & Hover States */
+/* Green-50 fallback if not defined */
+:root { --color-green-50: #f0fdf4; }
+.hover\:bg-green-50\/50:hover { 
+    background-color: color-mix(in srgb, var(--color-green-50), transparent 50%); 
+}
+.border-primary\/10 { 
+    border-color: color-mix(in srgb, var(--color-primary), transparent 90%); 
+}
+.hover\:border-primary\/20:hover { 
+    border-color: color-mix(in srgb, var(--color-primary), transparent 80%); 
+}
+/* Ring Focus Logic (Partial Polyfill) */
+.focus\:ring-primary\/10:focus { 
+    --tw-ring-color: color-mix(in srgb, var(--color-primary), transparent 90%); 
+    outline: none;
+    box-shadow: 0 0 0 calc(2px + var(--tw-ring-offset-width, 0px)) var(--tw-ring-color);
+}
