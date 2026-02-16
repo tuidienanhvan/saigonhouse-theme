@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+package-lock.json
+# Keep package-lock.json if you want to lock versions, but sometimes in themes it is ignored. 
+# Usually for themes we keep package.json and package-lock.json but ignore node_modules.
+# Re-reading standard practice: yes, keep package-lock.json. 
+# So I will NOT ignore package-lock.json unless specifically asked.
+# The user's repo seems to have it tracked.
+
+# WordPress
+wp-config.php
+wp-content/uploads/
+*.log
+.htaccess
+
+# OS generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Environment variables
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build
+dist/
+build/
